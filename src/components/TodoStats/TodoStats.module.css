@@ -1,0 +1,23 @@
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-md);
+  color: var(--color-on-surface-variant);
+  font-size: 14px;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.label {
+  font-weight: 500;
+}
+
+.value {
+  font-weight: 600;
+  color: var(--color-on-surface);
+}
