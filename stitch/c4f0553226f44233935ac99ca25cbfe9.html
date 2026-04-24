@@ -1,0 +1,282 @@
+## 1. Genel Bakış
+
+Basit yapılacaklar listesi uygulaması, kullanıcıların görevlerini hızlıca eklemesine, tamamlamasına ve silmesine olanak tanıyan minimal bir web uygulamasıdır. localStorage ile veri kalıcılığı sağlanır, böylece kullanıcılar tarayıcıyı kapatıp açtığında verileri kaybetmez. Türkçe arayüz ile yerel kullanıcılara hitsiz ve samimi bir deneyim sunar.
+
+Hedef kitle: Günlük görevlerini yönetmek isteyen, hızlı ve kolay bir araç arayan Türkçe konuşan kullanıcılar.
+
+## 2. Hedefler
+
+1. Kullanıcılar görev ekleyebilmeli (başlık ile)
+2. Görevler tamamlanabilir/tamamlanmamış işaretlenebilmeli
+3. Görevler silinebilmeli (onay ile)
+4. localStorage ile veri kalıcılığı sağlanmalı
+5. Boş durum, yükleme durumu, hata durumu gösterilmeli
+6. Mobil uyumlu responsive tasarım
+7. Klavye navigasyonu desteklenmeli
+8. Erişilebilir UI (WCAG 2.1 AA)
+
+## 3. Tech Stack Detayı
+
+- **Framework:** React 18 + TypeScript
+- **Build:** Vite 5
+- **Styling:** CSS Modules (scoped stiller için)
+- **State:** React useState + useReducer (built-in)
+- **Storage:** localStorage API (window.localStorage)
+- **Routing:** Yok (tek sayfa SPA)
+- **Icons:** Lucide React (emoji yerine)
+- **No external state management** (Zustand/Redux yok)
+
+## 4. Fonksiyonel Gereksinimler
+
+### 4.1 Görev Ekleme
+
+- Başlık zorunlu (1-100 karakter)
+- Boşluklar otomatik trim edilir
+- Enter veya "Ekle" butonu ile ekleme
+- Yükleme göstergesi (buton devre dışı)
+- Başarılı eklemede input temizlenir
+- Hata: "Lütfen geçerli bir başlık girin" (Türkçe)
+- Maksimum uzunluk aşımında: "Başlık 100 karakterden uzun olamaz"
+
+### 4.2 Görev Listeleme
+
+- Tüm görevler grid/liste halinde gösterilir
+- Her görevde: başlık, tamamlandı işareti, sil butonu
+- Tamamlanmış görevler üstü çizili (line-through) ve soluk gösterilir
+- Görevler oluşturulma sırasına göre (en yeni en üstte) listelenir
+- Liste boşsa: "Henüz görev yok. Yukarıdan bir tane ekleyin!" mesajı
+
+### 4.3 Görev Tamamlama
+
+- Checkbox veya görev satırına tıklama ile toggle
+- Animasyonlu geçiş (görev metni üstü çizili olur)
+- localStorage güncellenir
+- Tamamlanan görevler "Tamamlananlar" filter'ında görünür
+
+### 4.4 Görev Silme
+
+- Sil butonu (çöp kutusu ikonu)
+- Tıklandığında onay modalı açılır
+- Modal: "Bu görevi silmek istediğinizden emin misiniz?"
+- Onay "Sil", İptal "Vazgeç" butonları
+- Onaylandığında görev animasyonla kaybolur
+- localStorage'den kaldırılır
+- Hata durumunda: "Silme işlemi başarısız oldu" mesajı
+
+### 4.5 Filtreleme
+
+- Üç filtre: "Tümü", "Aktif", "Tamamlanan"
+- Aktif filtre vurgulu (primary renk)
+- Seçim anında liste güncellenir (hızlı, <100ms)
+- Filter durumu localStorage'de tutulmaz (reset her seferinde "Tümü")
+
+### 4.6 İstatistikler
+
+- Alt kısımda: "Toplam: X | Aktif: Y | Tamamlanan: Z"
+- Her sayı güncel olarak hesaplanır
+
+## 5. Veri Modeli
+
+### Entity: Todo
+
+| Alan | Tip | Açıklama |
+|------|-----|----------|
+| id | string | UUID v4, benzersiz tanımlayıcı |
+| title | string | Görev başlığı, 1-100 char |
+| completed | boolean | Tamamlanma durumu |
+| createdAt | number | Unix timestamp (ms) |
+| updatedAt | number | Unix timestamp (ms) |
+
+### localStorage Yapısı
+
+```
+Key: "todos"
+Value: JSON.stringify(Todo[])
+```
+
+### State Transitions
+
+- Yeni görev: [] → [newTodo]
+- Tamamla: Todo(id, completed=false) → Todo(id, completed=true)
+- Sil: [a, b, c] → [a, c] (id ile)
+- Filter: client-side filtering (state'te tutulmaz, useMemo ile)
+
+## 6. UI/UX Gereksinimleri
+
+### 6.1 Design System Seçimi
+
+**Aesthetic:** Minimal + Playful
+- Köşeler yumuşak ama sıcak hissi veren
+- Hafif shadow'lar derinlik için
+- Kontrast yüksek, okunabilir
+
+**Renk Paleti:**
+
+| Kullanım | Hex | Açıklama |
+|----------|-----|----------|
+| Primary | #6366F1 | Indigo-500, ana eylem rengi |
+| Primary Hover | #4F46E5 | Indigo-600 |
+| Secondary | #F1F5F9 | Slate-100, arka plan |
+| Background | #FFFFFF | Beyaz sayfa |
+| Surface | #F8FAFC | Slate-50, kart arka planı |
+| Text Primary | #1E293B | Slate-800 |
+| Text Secondary | #64748B | Slate-500 |
+| Border | #E2E8F0 | Slate-200 |
+| Success | #10B981 | Emerald-500, tamamlandı |
+| Error | #EF4444 | Red-500, silme, hata |
+| Warning | #F59E0B | Amber-500 |
+
+**Tipografi:**
+
+| Kullanım | Font | Fallback |
+|----------|------|----------|
+| Heading | Nunito (Google Fonts) | system-ui, sans-serif |
+| Body | Inter (Google Fonts) | system-ui, sans-serif |
+| Code/Mono | JetBrains Mono | monospace |
+
+**Icon Library:** Lucide React
+- CheckCircle, Trash2, Plus, Filter, X
+
+### 6.2 Spacing & Components
+
+**Spacing Scale (8px base):**
+- xs: 4px
+- sm: 8px
+- md: 16px
+- lg: 24px
+- xl: 32px
+- 2xl: 48px
+
+**Border Radius:**
+- sm: 4px
+- md: 8px
+- lg: 12px
+- xl: 16px
+- full: 9999px (yuvarlak)
+
+**Shadow:**
+- sm: 0 1px 2px rgba(0,0,0,0.05)
+- md: 0 4px 6px -1px rgba(0,0,0,0.1)
+- lg: 0 10px 15px -3px rgba(0,0,0,0.1)
+
+**Button Pattern:**
+- Padding: sm (8px 16px)
+- Border radius: md (8px)
+- Font: Body (Inter), 14px, medium
+- States: default, hover (+brightness), active (scale 0.98), disabled (opacity 0.5)
+- Primary: indigo background, white text
+- Secondary: white background, border
+
+**Todo Item Card:**
+- Padding: md (16px)
+- Border radius: lg (12px)
+- Background: Surface (#F8FAFC)
+- Border: 1px solid Border (#E2E8F0)
+- Hover: shadow-md, slight lift effect
+
+**Form Input:**
+- Padding: sm (8px 12px)
+- Border radius: md (8px)
+- Border: 1px solid Border
+- Focus: ring-2 ring-primary/50, border-primary
+
+### 6.3 Animations
+
+- Görev ekleme: slide-down + fade-in (200ms)
+- Görev silme: fade-out + collapse (200ms)
+- Checkbox toggle: scale bounce (150ms)
+- Modal overlay: fade-in (150ms)
+- Modal content: scale-up from 0.95 (200ms)
+
+## 7. Non-Functional Requirements
+
+### 7.1 Performans
+
+- İlk yükleme < 1 saniye (Vite HMR hızlı)
+- Sayfa geçişi < 50ms (SPA, routing yok)
+- Bundle size hedefi: < 50KB gzipped
+- localStorage okuma/yazma < 10ms
+
+### 7.2 Erişilebilirlik (WCAG 2.1 AA)
+
+- Tüm interactive elementler keyboard ile erişilebilir (Tab, Enter, Escape)
+- ARIA labels: "Görev ekle", "Sil", "Tamamlandı olarak işaretle"
+- Kontrast: metin > 4.5:1, büyük metin > 3:1
+- Focus state: tüm butonlarda visible focus ring
+- Touch hedefleri: minimum 44x44px
+- Screen reader: sadece görsel elementler için alt text yok (ikonlar aria-hidden)
+
+### 7.3 Tarayıcı Desteği
+
+- Chrome 90+, Firefox 88+, Safari 14+, Edge 90+
+- iOS Safari 14+, Android Chrome 90+
+- Responsive: 320px (mobil) → 1920px (desktop)
+- localStorage desteği gerekli (tüm modern tarayıcılarda var)
+
+### 7.4 Responsive Breakpoints
+
+- mobile: < 640px (1 kolon, stacked)
+- tablet: 640px - 1024px (2 kolon grid)
+- desktop: > 1024px (3 kolon max, centered)
+
+## 8. Proje Yapısı
+
+```
+basit-yapilacaklar-test10-1777055464/
+├── src/
+│   ├── components/
+│   │   ├── TodoItem/
+│   │   │   ├── TodoItem.tsx
+│   │   │   └── TodoItem.module.css
+│   │   ├── TodoForm/
+│   │   │   ├── TodoForm.tsx
+│   │   │   └── TodoForm.module.css
+│   │   ├── TodoList/
+│   │   │   ├── TodoList.tsx
+│   │   │   └── TodoList.module.css
+│   │   ├── TodoStats/
+│   │   │   ├── TodoStats.tsx
+│   │   │   └── TodoStats.module.css
+│   │   ├── FilterTabs/
+│   │   │   ├── FilterTabs.tsx
+│   │   │   └── FilterTabs.module.css
+│   │   └── ConfirmModal/
+│   │       ├── ConfirmModal.tsx
+│   │       └── ConfirmModal.module.css
+│   ├── hooks/
+│   │   └── useTodos.ts          # Ana state management
+│   ├── types/
+│   │   └── todo.ts              # TypeScript interfaces
+│   ├── utils/
+│   │   └── storage.ts           # localStorage wrapper
+│   ├── App.tsx
+│   ├── App.module.css
+│   ├── main.tsx
+│   └── index.css                # Global styles, CSS variables
+├── index.html
+├── package.json
+├── tsconfig.json
+├── vite.config.ts
+└── README.md
+```
+
+## 9. Window State (testing/dogfood için)
+
+```typescript
+window.app = {
+  state: 'idle' | 'loading' | 'error',
+  todos: Todo[],
+  filter: 'all' | 'active' | 'completed',
+  stats: { total: number, active: number, completed: number }
+}
+```
+
+## 10. Ekranlar
+
+| # | Ekran Adı | Tür | Açıklama |
+|---|-----------|-----|----------|
+| 1 | Ana Sayfa | main | Görev ekleme formu, filtreler, liste, istatistikler |
+| 2 | Boş Durum | empty-state | Hiç görev yokken gösterilen mesaj ve rehber |
+| 3 | Silme Onay Modalı | modal | Görev silme öncesi onay dialoğu |
+| 4 | Hata Mesajı | error-state | localStorage hatası veya işlem hatası durumunda |
+| 5 | Aktif Filtre Görünümü | filtered-view | "Aktif" veya "Tamamlanan" filtreleri uygulanmış liste |

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Silme Onayı - Luminous Görev</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-low": "#131b2e",
+                        "on-secondary-container": "#a7b6cc",
+                        "surface-dim": "#0b1326",
+                        "surface-bright": "#31394d",
+                        "background": "#0b1326",
+                        "on-tertiary": "#4f2500",
+                        "on-primary": "#1000a9",
+                        "surface-container-lowest": "#060e20",
+                        "tertiary-fixed-dim": "#ffb783",
+                        "surface": "#0b1326",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed": "#d4e4fa",
+                        "surface-container-high": "#222a3d",
+                        "inverse-surface": "#dae2fd",
+                        "inverse-primary": "#494bd6",
+                        "primary-container": "#8083ff",
+                        "on-secondary-fixed": "#0d1c2d",
+                        "error-container": "#93000a",
+                        "primary-fixed": "#e1e0ff",
+                        "on-background": "#dae2fd",
+                        "error": "#ffb4ab",
+                        "surface-container-highest": "#2d3449",
+                        "inverse-on-surface": "#283044",
+                        "on-secondary": "#233143",
+                        "secondary": "#b9c8de",
+                        "primary": "#c0c1ff",
+                        "on-tertiary-container": "#452000",
+                        "surface-variant": "#2d3449",
+                        "on-tertiary-fixed-variant": "#703700",
+                        "secondary-container": "#39485a",
+                        "secondary-fixed-dim": "#b9c8de",
+                        "outline-variant": "#464554",
+                        "on-secondary-fixed-variant": "#39485a",
+                        "on-surface-variant": "#c7c4d7",
+                        "surface-container": "#171f33",
+                        "tertiary-container": "#d97721",
+                        "surface-tint": "#c0c1ff",
+                        "on-primary-container": "#0d0096",
+                        "primary-fixed-dim": "#c0c1ff",
+                        "tertiary-fixed": "#ffdcc5",
+                        "on-error": "#690005",
+                        "tertiary": "#ffb783",
+                        "outline": "#908fa0",
+                        "on-tertiary-fixed": "#301400",
+                        "on-surface": "#dae2fd",
+                        "on-primary-fixed": "#07006c",
+                        "on-primary-fixed-variant": "#2f2ebe"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        "headline": ["Nunito", "sans-serif"],
+                        "display": ["Nunito", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6, .font-headline, .font-display {
+            font-family: 'Nunito', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen relative font-body antialiased overflow-hidden">
+<!-- Background Content (Simulated Main Feed for context) -->
+<div class="absolute inset-0 z-0 flex flex-col pointer-events-none opacity-40 blur-[2px] transition-all duration-300">
+<!-- TopAppBar Placeholder (Hidden on modal, just for structure) -->
+<header class="flex justify-between items-center w-full px-6 py-4 bg-[#0b1326]/15 backdrop-blur-2xl docked full-width top-0 shadow-[0_10px_30px_rgba(99,102,241,0.08)]">
+<h1 class="text-indigo-200 font-nunito font-extrabold text-2xl tracking-tight">Luminous Görev</h1>
+<span class="material-symbols-outlined text-slate-400">account_circle</span>
+</header>
+<main class="flex-1 p-6 space-y-6">
+<h2 class="font-headline text-3xl font-bold text-on-surface">Bugün</h2>
+<div class="space-y-4">
+<div class="bg-surface-container-low rounded-lg p-4 border-l-4 border-primary shadow-[0_4px_12px_rgba(99,102,241,0.05)]">
+<p class="font-medium text-on-surface">Tasarım toplantısı</p>
+<p class="text-sm text-on-surface-variant mt-1">Saat 14:00'te Zoom üzerinden.</p>
+</div>
+<div class="bg-surface-container-low rounded-lg p-4 opacity-50">
+<p class="font-medium text-on-surface line-through">Günlük raporu hazırla</p>
+</div>
+</div>
+</main>
+</div>
+<!-- Overlay & Modal Container -->
+<div class="fixed inset-0 z-50 flex items-center justify-center p-6 bg-surface-lowest/80 backdrop-blur-sm">
+<!-- Modal Card -->
+<div class="w-full max-w-sm bg-surface-container-highest rounded-2xl shadow-[0_20px_40px_rgba(0,0,0,0.5),0_0_20px_rgba(99,102,241,0.05)] border border-outline-variant/10 overflow-hidden relative transform scale-100 transition-transform">
+<!-- Soft Gradient Accent (Top) -->
+<div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-error/40 via-error to-error/40 opacity-70"></div>
+<div class="p-8 pb-6 flex flex-col items-center text-center">
+<!-- Icon -->
+<div class="w-16 h-16 rounded-full bg-error-container/20 flex items-center justify-center mb-6 shadow-[0_0_20px_rgba(255,180,171,0.1)]">
+<span class="material-symbols-outlined text-error text-3xl" style="font-variation-settings: 'FILL' 0;">
+                        delete
+                    </span>
+</div>
+<!-- Content -->
+<h3 class="font-headline text-2xl font-bold text-on-surface mb-3 tracking-tight">Silme İşlemi</h3>
+<p class="font-body text-base text-on-surface-variant leading-relaxed">
+                    Bu görevi silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.
+                </p>
+</div>
+<!-- Actions -->
+<div class="p-6 pt-2 flex flex-col space-y-3">
+<button class="w-full py-4 rounded-full bg-error/10 text-error font-body font-semibold tracking-wide hover:bg-error/20 transition-colors border border-error/20 flex justify-center items-center gap-2 shadow-[0_8px_20px_rgba(255,180,171,0.05)]">
+<span class="material-symbols-outlined text-[20px]">delete_forever</span>
+                    Sil
+                </button>
+<button class="w-full py-4 rounded-full bg-transparent text-on-surface-variant font-body font-medium tracking-wide hover:bg-surface-container/50 transition-colors border border-outline-variant/10">
+                    Vazgeç
+                </button>
+</div>
+</div>
+</div>
+</body></html>
